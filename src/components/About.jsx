@@ -26,6 +26,7 @@ const About = ({ isDarkMode }) => {
               className={`mb-8 max-w-xl b-6 whitespace-pre-line ${
                 isDarkMode ? "text-neutral-600 " : ""
               }`}
+              style={{fontFamily: 'monospace'}}
             >
               {ABOUT_TEXT}
             </p>

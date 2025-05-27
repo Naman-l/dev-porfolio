@@ -44,48 +44,66 @@ const Technologies = ({ isDarkMode }) => {
           variants={iconVariants(2.5)}
           initial="initial"
           animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+          className="group relative rounded-2xl border-4 border-neutral-800 p-4"
         >
+          <span className="pointer-events-none absolute left-1/2 top-0 z-10 mb-2 w-max -translate-x-1/2 -translate-y-full rounded bg-neutral-800 px-2 py-1 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">
+            React
+          </span>
           <RiReactjsLine className="text-7xl text-cyan-400" />
         </motion.div>
         <motion.div
           variants={iconVariants(3)}
           initial="initial"
           animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+          className="group relative rounded-2xl border-4 border-neutral-800 p-4"
         >
+           <span className="pointer-events-none absolute left-1/2 top-0 z-10 mb-2 w-max -translate-x-1/2 -translate-y-full rounded bg-neutral-800 px-2 py-1 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">
+            Angular
+          </span>
           <FaAngular className="text-7xl text-red-700" />
         </motion.div>
         <motion.div
           variants={iconVariants(5)}
           initial="initial"
           animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+          className="group relative rounded-2xl border-4 border-neutral-800 p-4"
         >
+           <span className="pointer-events-none absolute left-1/2 top-0 z-10 mb-2 w-max -translate-x-1/2 -translate-y-full rounded bg-neutral-800 px-2 py-1 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">
+            Node JS
+          </span>
           <FaNodeJs className="text-7xl text-green-500" />
         </motion.div>
         <motion.div
           variants={iconVariants(2)}
           initial="initial"
           animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+          className="group relative rounded-2xl border-4 border-neutral-800 p-4"
         >
+           <span className="pointer-events-none absolute left-1/2 top-0 z-10 mb-2 w-max -translate-x-1/2 -translate-y-full rounded bg-neutral-800 px-2 py-1 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">
+            SaSS
+          </span>
           <FaSass className="text-7xl text-pink-400" />
         </motion.div>
         <motion.div
           variants={iconVariants(4)}
           initial="initial"
           animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+          className="group relative rounded-2xl border-4 border-neutral-800 p-4"
         >
+           <span className="pointer-events-none absolute left-1/2 top-0 z-10 mb-2 w-max -translate-x-1/2 -translate-y-full rounded bg-neutral-800 px-2 py-1 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">
+            Tailwind CSS
+          </span>
           <SiTailwindcss className="text-7xl text-cyan-400" />
         </motion.div>
         <motion.div
           variants={iconVariants(4)}
           initial="initial"
           animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+          className="group relative rounded-2xl border-4 border-neutral-800 p-4"
         >
+           <span className="pointer-events-none absolute left-1/2 top-0 z-10 mb-2 w-max -translate-x-1/2 -translate-y-full rounded bg-neutral-800 px-2 py-1 text-lg text-white opacity-0 transition-opacity group-hover:opacity-100">
+            TypeScript
+          </span>
           <SiTypescript className="text-7xl text-blue-500" />
         </motion.div>
       </motion.div>

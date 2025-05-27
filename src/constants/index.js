@@ -10,12 +10,12 @@ export const EXPERIENCES = [
     link: "https://joveo.com",
     company: "JOVEO",
     description: [
-      `Currently leading frontend development for the platform engineering team, delivering central features and packages for 10 different products. Developed Frontend for managing authentication for all products, including login via Email, Google and a centralized logout and an embeddable Appswitcher for navigating across all products`,
-      `Developed UI for a Advanced User Management system that manages users, user groups, and roles across 10 different products, enabling seamless access control. Eliminated tech-ops involvement in access management, reducing tech-ops involvement in access control by approximately 80% (approx)`,
-      `Engineered an embeddable, customizable, Generative-AI-powered chat-bot for web applications, enabling developers to tailor headings, avatars, and animations to match branding and UX needs, and reducing CSM queries by approximately 30%`,
-      `Engineered a streamlined interface inspired by Facebook Business Manager to manage ads, campaigns, and budgets. Aligned with Facebook’s design standards, it attracted over 10 new customers within a month, showcasing its impact on user engagement and acquisition`,
-      `Led a collaborative initiative with the Design team to enhance the UI/UX and accessibility of existing systems over a four-month period, resulting in a 210% improvement in the NPS score (Q4 2023)`,
-      `Core contributor to design system library, Played a key role in developing the design system library, offering frontend developers modular React components, standardized fonts, and color schemes, significantly improving development efficiency and saving substantial time and effort.`,
+      `Platform Engineering Lead - Built core authentication system and app switcher powering 10+ products`,
+      `Reduced tech-ops workload by 80% - Engineered advanced user management system handling cross-product access control`,
+      `Cut CSM queries by 30% - Developed AI-powered chatbot with customizable branding for seamless user support`,
+      `Acquired 10+ new customers - Built Facebook Business Manager-inspired interface that drove immediate user engagement`,
+      `Boosted NPS by 210% - Led design collaboration improving UI/UX and accessibility across existing systems`,
+      `Accelerated dev velocity - Core contributor to design system library with modular React components and standardized styling`,
     ],
     technologies: ["Angular","React","MaterialUI","NextJS", "CSS", "Javascript", "Typescript"],
   },
@@ -25,9 +25,9 @@ export const EXPERIENCES = [
     link: "https://ofbusiness.in",
     company: "OFBUSINESS",
     description: [
-      `Designed and implemented the user interface within our application for E-way Bill extension and cancellation, replacing manual processes through government portals. This initiative significantly improved efficiency and streamlined logistics for the operations team, marking a substantial advancement for the company`,
-      `Created a user interface facilitating ledger management, email dispatch, and client onboarding via GSTIN, PAN, and bank accounts. This automation replaced manual processes previously handled by the operations team, enhancing efficiency and accuracy`,
-      `Created central dashboards for internal users to view and take action on items like loans, applications and reminders.`
+      `Automated E-way Bill operations - Built interface replacing manual government portal processes, streamlining logistics workflows`,
+      `Eliminated manual financial processes - Created ledger management and client onboarding UI for GSTIN/PAN/banking operations`,
+      `Centralized loan management - Developed actionable dashboards for applications, approvals, and payment reminders`,
     ],
     technologies: ["React","AngularJS", "CSS", "HTML", "Javascript"],
   },
@@ -52,19 +52,15 @@ export const NAVLINKS = {
 
 
 export const HERO_CONTENT = `
-Frontend engineering leader who transforms business challenges into revenue-generating digital experiences, with a proven track record of boosting customer acquisition and operational efficiency.\n
-I don't just write code—I build solutions that directly impact the bottom line.\n
-I'm currently working @joveo \nBuilding with Javascript | ReactJs | Angular almost everyday since 4 years \n
+Frontend Engineer at Joveo who builds revenue-driving digital products. 4+ years transforming business challenges into user experiences that boost acquisition and reduce operational costs. I don't just code—I deliver measurable business impact.\n
 `;
 
 export const ABOUT_TEXT = `
 
-Experienced frontend engineer proficient in JavaScript frameworks, expertise in developing central features and UI systems for large-scale projects.\n
-Skilled in managing large-scale projects, authentication, access management, AI-powered chatbots and more.\n
-Practical knowledge of browser compatibility issues, support, and how to create experiences that adapt across browsers and devices\n
-Proven track record in enhancing UI/UX, specializing in high-performance interfaces and web performance optimization.\n
-Passionate about creating engaging user experiences. Explore my work and connect! 
-`
+I turn coffee into code that actually moves the needle. ☕→💻
+While others debate frameworks, I'm building platform solutions that power 10+ products and cut support tickets by 30%. I live in the world of cross-product architecture, shared components, and making enterprise tools that users actually love.
+My thing? Fast, unified experiences that scale. When I'm not fixing cross-browser nightmares, I'm building side projects that may or may not take over the world.
+Let's build something awesome together. \n`
 
 
 

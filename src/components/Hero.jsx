@@ -14,7 +14,7 @@ const container = (delay) => ({
 
 const Hero = ({ isDarkMode }) => {
   return (
-    <div className=" md:mt-20 max-[425px]:mt-10 border-b border-zinc-700 pb-28 lg:mmb-35">
+    <div className=" md:mt-20 max-[425px]:mt-10 border-b border-zinc-700 pb-16 lg:mmb-35">
       <div className="flex flex-wrap items-center">
         <div className="w-full lg:w-1/2">
           <div className="flex flex-col items-center lg:items-start">

@@ -1,0 +1,158 @@
+/**
+ * Everything personal on the site lives in this file.
+ */
+
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
+export type Project = {
+  name: string;
+  tagline: string;
+  color: string;
+  year?: string;
+  role?: string;
+  builtWith?: string[];
+  description?: string;
+  primaryLink: ProjectLink;
+  secondaryLink?: ProjectLink;
+  /**
+   * Pictures and videos, as paths under /public, for example "/work/one-1.jpg" or "/work/one-demo.mp4".
+   * Shown as a row you scroll sideways. Videos (mp4, webm, mov) play silently while on screen.
+   */
+  images?: string[];
+};
+
+export type EarlierWork = {
+  title: string;
+  company: string;
+  outcome: string;
+  period: string;
+};
+
+export const site = {
+  name: "Naman",
+  fullName: "Naman Sharma",
+  title: "Naman Sharma — AI-Native Builder & Design Engineer",
+  description:
+    "I build and design AI native software. Leading product, design, and engineering for Tandem at Joveo across AI & Systems, Product, Design Engineering, Growth, and Infra.",
+  url: "https://pekkaportfolio.vercel.app",
+
+  headline: "I'm Naman. I build and design AI native software.",
+  /** The second line is built from the three skills below: "My work sits between design, code and motion." */
+  sublineStart: "My work sits between",
+  about: [
+    "Right now, I lead product, design, and engineering for Tandem at Joveo, turning hiring from passive dashboards into a prompt-to-hire agent with strict human-in-the-loop guardrails. Outside of work, I am super interested in learning applied AI and harnesses and all about it. I also like editing videos. I love doing all things AI.",
+  ],
+  /** Each skill gets its own sign on the pole. Keep the three keys and short labels for the 3D signs. */
+  skills: [
+    {
+      key: "design",
+      label: "Design",
+      pillar: "Design Engineering",
+      items: ["Interfaces & UX", "Design Systems", "Human-in-the-Loop Craft", "Interactive Prototyping"],
+    },
+    {
+      key: "code",
+      label: "Code",
+      pillar: "AI, Systems & Infra",
+      items: ["AI Agent Workflows", "Reliability & Guardrails", "Full-Stack Engineering", "Billing & Production Infra"],
+    },
+    {
+      key: "product",
+      label: "Product",
+      pillar: "Product & Growth",
+      items: ["0→1 Product Strategy", "Rapid Scoping", "Monetization Flows", "Launch & Discoverability"],
+    },
+  ],
+
+  email: "namansharma99680@gmail.com",
+  socials: [
+    { key: "linkedin", label: "LinkedIn", short: "in", handle: "/in/naman-sharma-dev98", url: "https://www.linkedin.com/in/naman-sharma-dev98/" },
+    { key: "x", label: "X", short: "x", handle: "@the_growing_up", url: "https://x.com/the_growing_up" },
+  ],
+
+  /** Shown on the display on the pole. */
+  city: "Bengaluru",
+  timezone: "Asia/Kolkata",
+  /** Live weather coordinates for Bengaluru. */
+  weather: { lat: 12.97, lon: 77.59 } as null | { lat: number; lon: number },
+  song: { title: "Lo-Fi Beats to Ship To", artist: "Deep Work Radio" },
+
+  blog: {
+    title: "Notes",
+    intro: "Notes on AI-native product building, agent reliability, and design engineering.",
+  },
+};
+
+export const projects: Project[] = [
+  {
+    name: "Tandem",
+    tagline: "Prompt-to-hire AI recruiting platform taken 0→1 to public launch and mobile web.",
+    color: "#4C8DFF",
+    year: "2026",
+    role: "Product, Design & Engineering Lead · Joveo",
+    builtWith: ["Next.js", "TypeScript", "Design Systems", "Stripe", "WhatsApp Agent"],
+    description:
+      "Led Tandem from early demo to public launch in a lean two-person core team—architecting the chat-first workspace, structured agent cards, WhatsApp recruiter agent, Stripe credit-wallet billing, and GDPR / EU AI Act human-in-the-loop guardrails with zero auto-rejections.",
+    primaryLink: { label: "Visit Tandem", href: "https://tandem.joveo.com" },
+    secondaryLink: { label: "Case Study", href: "/blog/building-tandem" },
+    images: ["/work/tandem-1.png", "/work/tandem-2.png", "/work/tandem-3.png", "/work/tandem-4.png"],
+  },
+  {
+    name: "Selective Escalation Framework",
+    tagline: "BYOK TypeScript eval harness and Next.js trace-diff inspector for agent calibration.",
+    color: "#2ED3A6",
+    year: "2026",
+    role: "Creator · Open Source",
+    builtWith: ["TypeScript", "Next.js", "LLM Evals", "OpenTelemetry"],
+    description:
+      "Open-source evaluation framework measuring agent calibration across 16 adversarial scenarios with deterministic and LLM-as-judge dual grading—benchmarking gemini-3.5-flash-lite (14/16), gemini-3.1-flash-lite (12/16), and nemotron-3.5-lightning (10/16).",
+    primaryLink: { label: "Live Demo", href: "https://selectiveescalate.vercel.app" },
+    images: [
+      "/work/selective-1.png",
+      "/work/selective-2.png",
+      "/work/selective-3.png",
+      "/work/selective-4.png",
+    ],
+  },
+  {
+    name: "AgentShopper",
+    tagline: "AI mystery shopper and interactive replay tool with an Agent Readiness Score.",
+    color: "#FF7AB6",
+    year: "2026",
+    role: "Design & Engineering",
+    builtWith: ["Next.js", "Shopify Shop MCP", "PostgreSQL", "Drizzle ORM", "Upstash Redis", "Turnstile"],
+    description:
+      "Built on Shopify's Storefront UCP / Shop MCP and Global Catalog to run 1 or 5 buyer personas against storefronts, complete with interactive replay, Agent Readiness scoring, Cloudflare Turnstile, and Upstash Redis rate-limiting.",
+    primaryLink: { label: "Live Demo", href: "https://agentshopper.vercel.app" },
+    images: [
+      "/work/agentshopper-1.png",
+      "/work/agentshopper-2.png",
+      "/work/agentshopper-3.png",
+      "/work/agentshopper-4.png",
+    ],
+  },
+];
+
+export const earlierWork: EarlierWork[] = [
+  {
+    title: "AI Developer Platform & Design System",
+    company: "Joveo",
+    outcome: "100+ internal users, 10× faster prototyping, NPS 32 → 67",
+    period: "2023–25",
+  },
+  {
+    title: "Flagship Revenue Product",
+    company: "Joveo",
+    outcome: "Architected & led frontend driving 12% of company revenue",
+    period: "2022–25",
+  },
+  {
+    title: "Logistics & FinTech Dashboards",
+    company: "OfBusiness",
+    outcome: "40% faster portal workflows, 60% faster onboarding, +35% approvals",
+    period: "2021–22",
+  },
+];

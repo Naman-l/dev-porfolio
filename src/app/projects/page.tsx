@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import Experience from "@/components/Experience";
+import { site } from "@/content/site";
+import { getPosts } from "@/lib/blog";
+
+const description =
+  "AI-native products built from 0→1: Tandem at Joveo, Selective Escalation Framework, AgentShopper, and earlier platform work.";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description,
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    title: `Projects | ${site.fullName}`,
+    description,
+    url: "/projects",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Projects | ${site.fullName}`,
+    description,
+    creator: "@the_growing_up",
+  },
+};
+
+/** The same scene as the home page, opened on the projects. */
+export default function Projects() {
+  return <Experience posts={getPosts().slice(0, 3)} />;
+}

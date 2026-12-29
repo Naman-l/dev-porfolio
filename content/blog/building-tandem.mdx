@@ -1,0 +1,57 @@
+---
+title: Taking Tandem from 0→1
+date: 2026-12-30
+summary: Notes on wearing a lot of hats, keeping humans in the loop, and shipping Tandem at Joveo.
+---
+
+Over the past year at Joveo, I got to lead the build for **Tandem** ([tandem.joveo.com](https://tandem.joveo.com)), taking it from an early conversational prototype all the way to a public launch and mobile web app.
+
+I was leading a small, lean core team, with a lot of support from the platform, messaging, ads, legal, QA, and infrastructure folks across Joveo. Because our core group was small, job titles stopped mattering pretty quickly. On any given week I might be thinking through product direction, sketching interaction details, building the frontend, wiring up backend contracts and Stripe billing, tweaking deployment pipelines, or writing docs, release notes, and demos for launch.
+
+Honestly, I loved working that way. And the most interesting problems we ran into barely had anything to do with calling an LLM. Most of the hard thinking went into figuring out how to turn a messy, partly autonomous hiring flow into software that actually feels calm and trustworthy to use.
+
+Here are four things that stuck with me from building it.
+
+## 1. Wearing every hat felt like one loop
+
+A couple of years ago, stretching across product, design, frontend, backend, DevOps, and launch work on one product would have felt impossible without cutting corners everywhere.
+
+What made it genuinely fun this time was working in a fast, spec-driven AI workflow. Instead of diving straight into code on a vague idea, I got into a steady habit: build quick interactive mockups, poke at the weird edge cases, write down a clear spec, build it, and run automated visual checks across viewports.
+
+Once that rhythm clicked, switching hats stopped feeling like context-switching between separate jobs. Everything fed right back into the same product: shaping the prompt-to-hire experience and our light/dark design system, wiring the frontend to the agent contract and Stripe credit-wallet flows, setting up CI/CD and production hardening, and making the public site and docs easy to read for both people and AI agents (including `llms.txt`, structured metadata, guides, and demos).
+
+<BuilderLoopDiagram />
+
+## 2. Chat and UI are better when they split the work
+
+A lot of early AI tools fall into one of two corners. Either they glue a chat box onto the side of an old dashboard, or they try to shove an entire multi-step product into an endless wall of text.
+
+We went through a few rounds of getting this wrong before it felt right on Tandem. Earlier versions kept conversation separated from regular screens, so recruiters had to keep jumping back and forth between typing instructions and clicking around separate pages. Bringing chat to the center made a huge difference, especially once we noticed that recruiters often just want to explore candidates first before filling out a full role setup.
+
+What finally made the experience click was putting interactive UI right inside the conversation. Structured agent cards handle search plans, candidate comparisons, and role drafts inline, while persistent screens stay there when you want to scan a lot of information at once. Chat works great for starting and steering. Structured UI works great for scanning, checking evidence, and keeping track of state.
+
+<ChatVsUiDiagram />
+
+## 3. People trust an agent when they can see where it stops
+
+Hiring affects real people's lives, so an agent quietly making decisions behind the scenes is the last thing anyone wants.
+
+Pretty early on, we decided that human-in-the-loop boundaries had to live right in the interface, not buried in a help doc somewhere:
+
+- **No silent rejections.** If a candidate falls below a bar, Tandem never auto-rejects them. They land in a **Needs review** state that shows why things paused (not enough evidence, an incomplete interview, or something that needs a manual check) right next to the actual transcript and reasoning.
+- **Clear costs before anything runs.** Surprise spend ruins trust fast when an agent can trigger paid actions. We put credit previews directly in the flow so you always see what something costs and explicitly confirm before a single credit is spent.
+- **Compliance treated as UX.** Being upfront with candidates about how AI is used, and giving them a clear path to ask for accommodations or human review, works much better when you design for it from day one instead of tacking it on as fine print.
+
+<AutonomyBoundaryDiagram />
+
+## 4. Building for mobile web forced better habits
+
+Recruiters are rarely sitting in front of a big monitor all day. Once desktop felt solid, we wanted Tandem to feel genuinely good on a phone too, without splitting off into a separate codebase.
+
+Trying to squish desktop tables onto a phone screen just does not work for agentic tools. So I reworked navigation, quick actions, and candidate reviews into simpler, thumb-friendly flows built on top of our shared token-based design system. Having clean foundations early (consistent spacing, surface tokens, and clear interaction patterns) paid off massively here and made adapting dense flows to small screens way faster than I expected.
+
+---
+
+Getting to take a product from 0 to 1 like this has taught me more than I can easily put into one post. As models keep getting better, I am more convinced than ever that the fun part of building AI software comes down to taste, clear boundaries, and interfaces that keep people comfortably in charge.
+
+I am really grateful to the Joveo team for placing so much autonomy, trust, and responsibility in me, and for pushing me to do some of the best work of my career. I loved every bit of building Tandem.

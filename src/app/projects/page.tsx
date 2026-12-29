@@ -14,12 +14,15 @@ export const metadata: Metadata = {
     title: `Projects | ${site.fullName}`,
     description,
     url: "/projects",
+    siteName: site.fullName,
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: `Projects | ${site.fullName}`,
     description,
+    site: "@the_growing_up",
     creator: "@the_growing_up",
   },
 };

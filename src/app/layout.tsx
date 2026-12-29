@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    site: "@the_growing_up",
     creator: "@the_growing_up",
   },
   robots: {

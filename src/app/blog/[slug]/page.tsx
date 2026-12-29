@@ -27,11 +27,14 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title: post.meta.title,
     description: post.meta.summary,
+    authors: [{ name: site.fullName, url: site.url }],
     alternates: { canonical: url },
     openGraph: {
       title: post.meta.title,
       description: post.meta.summary,
       url,
+      siteName: site.fullName,
+      locale: "en_US",
       type: "article",
       publishedTime: post.meta.date,
       authors: [site.fullName],
@@ -40,6 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       card: "summary_large_image",
       title: post.meta.title,
       description: post.meta.summary,
+      site: "@the_growing_up",
       creator: "@the_growing_up",
     },
   };

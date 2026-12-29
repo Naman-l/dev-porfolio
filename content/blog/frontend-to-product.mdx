@@ -1,0 +1,51 @@
+---
+title: Frontend didn't die, the ceiling moved
+date: 2026-12-30
+summary: Why the frontend engineers of the past are becoming the product engineers of tomorrow, and how the last year made that obvious to me.
+---
+
+I recently read David Dias's piece *Why I Think Frontend Engineers Will Become Product Engineers* on [daviddias.digital](https://daviddias.digital), and I couldn't stop nodding along.
+
+His point is simple: frontend engineers are becoming product engineers, and many of us have been doing the job long before our titles caught up. He gives a sharp example about JavaScript dates. Rendering `2024-12-15` in UTC can show up as December 14 in Toronto. That's a classic frontend bug. Whether it *should* shift depends on the user: looking at a handwritten temple seal from Kyoto, or checking a calendar invite for a call. Same component, different product decision.
+
+Reading that made me look around at my friends who started in frontend. Almost none of them are "just" doing frontend anymore. Some leaned into backend and infra. Some moved closer to design. Some are owning entire products end-to-end.
+
+Over the last year, the exact same thing happened to me.
+
+## Frontend was always the intersection
+
+People say the "frontend engineer" title doesn't exist anymore. I get it. Hiring someone who only turns Figma frames into components feels like a relic from another era.
+
+Frontend engineers didn't disappear. They outgrew the box.
+
+Think about what frontend engineers spent the last decade doing: juggling messy state management, browser quirks, phones, tablets, desktops, and endless framework wars, all while keeping the product fast and delightful for the person using it.
+
+You can't do that for years without building strong product instincts. Frontend engineers were already sitting at the intersection of design, product, backend, and infra. We just didn't always have the leverage to own the whole loop.
+
+## AI raised the ceiling
+
+The basics still matter a lot. You still need people who notice a one-pixel shift, a cramped mobile flow, or a timezone bug that quietly breaks trust. Without fundamentals and taste, moving faster just ships worse software sooner.
+
+What AI changed is the ceiling.
+
+When coding agents handle the boilerplate, the gap between having a product instinct and shipping the whole thing disappears. Over the past year building [Tandem](/blog/building-tandem), I wasn't a frontend engineer moonlighting in other lanes. One day I was shaping the prompt-to-hire UX and our design system; the next I was wiring backend contracts, Stripe credit wallets, CI/CD pipelines, or mobile web flows. Side projects have been the same: going straight from an interface idea to eval harnesses, Postgres schemas, rate limiting, and deployment without waiting for a handoff.
+
+The job stopped being "build this screen" and became "figure out what should exist, and make the whole thing hold together."
+
+## The superpower is throwing things away
+
+One part of David's post stuck with me most. He describes using coding agents to test two flows for his temple journal app on his phone, realizing both feel clunky the moment you photograph ten pages in a row, and tossing both twenty minutes later.
+
+> "I'm much more willing to abandon an idea when I've spent twenty minutes on it than when I've spent my entire weekend working on it."
+
+I felt that in my bones. On Tandem, we went through multiple versions of how chat and structured UI should live together. Earlier builds separated conversation from regular screens, and it only felt obviously awkward once you used it like a recruiter would. Mocking up real flows quickly meant we didn't get defensive about the first version. We tested it, felt the friction, tossed it, and tried something cleaner.
+
+When an engineer can put a working version in someone's hands in twenty minutes instead of two sprints, engineering stops being the end of a conveyor belt and becomes part of discovery itself.
+
+## The title is just catching up
+
+Obsessing over state management, responsive layouts, and micro-interactions was never a waste of time. It trained the hardest part of software to automate: judgment, taste, and caring about what happens when a real person touches the product.
+
+The fundamentals are still the floor. AI just moved the ceiling way up.
+
+The frontend engineers of yesterday are the product engineers of tomorrow. Honestly, most of us are already there.

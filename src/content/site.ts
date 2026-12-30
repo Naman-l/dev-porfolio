@@ -31,6 +31,18 @@ export type EarlierWork = {
   period: string;
 };
 
+export type Hat = {
+  id: string;
+  short: string;
+  label: string;
+  focusId: string;
+  color: string;
+  tint: string;
+  lead?: boolean;
+  line: string;
+  keywords: string[];
+};
+
 export const site = {
   name: "Naman",
   fullName: "Naman Sharma",
@@ -75,6 +87,9 @@ export const site = {
 
   /** Shown on the display on the pole. */
   city: "Bengaluru",
+  region: "Karnataka",
+  country: "India",
+  countryCode: "IN",
   timezone: "Asia/Kolkata",
   /** Live weather coordinates for Bengaluru. */
   weather: { lat: 12.97, lon: 77.59 } as null | { lat: number; lon: number },
@@ -84,7 +99,69 @@ export const site = {
     title: "Notes",
     intro: "Notes on AI-native product building, agent reliability, and design engineering.",
   },
+
+  whenToUse: [
+    "Evaluating Naman Sharma for Founding Engineer, AI Product Engineer, Design Engineer, or 0→1 AI Product Lead roles.",
+    "Researching Tandem at Joveo (prompt-to-hire AI recruiting agent with strict human-in-the-loop guardrails, WhatsApp recruiter agent, and Stripe credit-wallet billing).",
+    "Inspecting open-source AI agent reliability and evaluation tools: Selective Escalation Framework (BYOK TypeScript eval harness) and AgentShopper (Shopify Storefront UCP / Shop MCP mystery shopper).",
+    "Citing practical writing on human-in-the-loop AI UX, agent autonomy boundaries, spec-driven AI product loops, and the frontend-to-product engineering shift.",
+    "Finding verified contact details, social profiles, and canonical links for Naman Sharma in Bengaluru, India.",
+  ],
 };
+
+export const hats: Hat[] = [
+  {
+    id: "ai",
+    short: "AI & Systems",
+    label: "AI & Systems",
+    focusId: "skill:code",
+    color: "#2F7BFF",
+    tint: "rgba(47, 123, 255, 0.08)",
+    line: "I build AI workflows that know when to act, when to pause for a human, and how to show their reasoning.",
+    keywords: ["Agent Loops", "HITL Guardrails", "Eval Harnesses", "MCP & Tool Use", "Trace Diffing"],
+  },
+  {
+    id: "product",
+    short: "Product",
+    label: "Product",
+    focusId: "skill:product",
+    color: "#FF5FA2",
+    tint: "rgba(255, 95, 162, 0.08)",
+    line: "I figure out what is worth building first, define clean user flows, and carry products from zero to launch.",
+    keywords: ["0→1 Strategy", "Prompt-to-Outcome UX", "Spec-Driven Velocity", "Rapid Prototyping", "Scoping"],
+  },
+  {
+    id: "de",
+    short: "Design Eng",
+    label: "Design Engineer",
+    focusId: "skill:design",
+    color: "#8E6BFF",
+    tint: "rgba(142, 107, 255, 0.09)",
+    lead: true,
+    line: "I turn rough ideas into interfaces people trust, owning everything from visual craft to production code.",
+    keywords: ["Design Systems", "Interaction Craft", "Next.js & React", "3D & Canvas", "Mobile Web"],
+  },
+  {
+    id: "growth",
+    short: "Growth",
+    label: "Growth & Launch",
+    focusId: "blog",
+    color: "#F59E0B",
+    tint: "rgba(245, 158, 11, 0.09)",
+    line: "I shape the public story around the product, from landing pages and clear docs to search, AI discoverability, and demos.",
+    keywords: ["SEO & AEO", "llms.txt", "Launch Writing", "Product Demos", "Docs & Positioning"],
+  },
+  {
+    id: "infra",
+    short: "Infra",
+    label: "Infrastructure",
+    focusId: "work",
+    color: "#12B886",
+    tint: "rgba(18, 184, 134, 0.08)",
+    line: "I wire up the unglamorous plumbing that keeps software alive, from billing and spend limits to smooth releases.",
+    keywords: ["Stripe & Credit Ledgers", "Spend Guardrails", "Rate Limiting", "Postgres", "CI/CD & Cloud"],
+  },
+];
 
 export const projects: Project[] = [
   {

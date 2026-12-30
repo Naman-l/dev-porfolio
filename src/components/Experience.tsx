@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { site } from "@/content/site";
 import { DUR, ORDER, travel, useStore } from "@/lib/store";
 import { sfx } from "@/lib/sound";
@@ -32,12 +32,20 @@ const WEATHER: [number, string][] = [
   [99, "storm"],
 ];
 
-export default function Experience({ posts }: { posts: PostMeta[] }) {
+export default function Experience({
+  posts,
+  initialActive = null,
+}: {
+  posts: PostMeta[];
+  initialActive?: string | null;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const phase = useStore((s) => s.phase);
-  const active = useStore((s) => s.active);
+  const storeActive = useStore((s) => s.active);
   const sceneReady = useStore((s) => s.sceneReady);
+  const [mounted, setMounted] = useState(false);
+  const active = mounted ? storeActive : initialActive;
   const [fonts, setFonts] = useState(false);
   // Counts each time this page is shown, including coming back from the blog, so the text animates in afresh.
   const [visit, setVisit] = useState(0);
@@ -45,6 +53,7 @@ export default function Experience({ posts }: { posts: PostMeta[] }) {
 
   // Start-up: read preferences and wait for the fonts the scene draws with.
   useEffect(() => {
+    setMounted(true);
     useStore.getState().set({
       posts,
       reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -71,7 +80,7 @@ export default function Experience({ posts }: { posts: PostMeta[] }) {
         })
         .catch(() => {});
     }
-  }, [posts]);
+  }, [posts, router]);
 
   // The address decides the view: /projects shows the projects, anything else the signpost.
   useEffect(() => {

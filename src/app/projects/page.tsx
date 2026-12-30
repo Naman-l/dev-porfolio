@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Experience from "@/components/Experience";
+import { JsonLd, projectsJsonLd } from "@/components/JsonLd";
 import { site } from "@/content/site";
 import { getPosts } from "@/lib/blog";
 
@@ -29,5 +30,10 @@ export const metadata: Metadata = {
 
 /** The same scene as the home page, opened on the projects. */
 export default function Projects() {
-  return <Experience posts={getPosts().slice(0, 3)} />;
+  return (
+    <>
+      <JsonLd data={projectsJsonLd()} />
+      <Experience posts={getPosts().slice(0, 3)} initialActive="work" />
+    </>
+  );
 }

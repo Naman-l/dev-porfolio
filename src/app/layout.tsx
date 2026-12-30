@@ -33,7 +33,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
-    types: { "application/rss+xml": "/blog/rss.xml" },
+    types: {
+      "application/rss+xml": "/blog/rss.xml",
+      "text/markdown": "/llms.txt",
+    },
   },
   openGraph: {
     title: site.title,

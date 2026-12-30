@@ -2,107 +2,53 @@
 
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { hats as HAT_DATA, type Hat } from "@/content/site";
 import { sfx } from "@/lib/sound";
 import { useStore } from "@/lib/store";
 
-export type HatTag = {
-  id: string;
-  short: string;
-  label: string;
-  focusId: string;
-  color: string;
-  tint: string;
-  lead?: boolean;
-  line: string;
-  keywords: string[];
+export type HatTag = Hat & {
   icon: ReactNode;
 };
 
-const HATS: HatTag[] = [
-  {
-    id: "ai",
-    short: "AI & Systems",
-    label: "AI & Systems",
-    focusId: "skill:code",
-    color: "#2F7BFF",
-    tint: "rgba(47, 123, 255, 0.08)",
-    line: "I build AI workflows that know when to act, when to pause for a human, and how to show their reasoning.",
-    keywords: ["Agent Loops", "HITL Guardrails", "Eval Harnesses", "MCP & Tool Use", "Trace Diffing"],
-    icon: (
-      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M10 2.5l1.6 4.1 4.1 1.6-4.1 1.6L10 14l-1.6-4.2-4.1-1.6 4.1-1.6L10 2.5z" />
-        <path d="M15.5 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" />
-      </svg>
-    ),
-  },
-  {
-    id: "product",
-    short: "Product",
-    label: "Product",
-    focusId: "skill:product",
-    color: "#FF5FA2",
-    tint: "rgba(255, 95, 162, 0.08)",
-    line: "I figure out what is worth building first, define clean user flows, and carry products from zero to launch.",
-    keywords: ["0→1 Strategy", "Prompt-to-Outcome UX", "Spec-Driven Velocity", "Rapid Prototyping", "Scoping"],
-    icon: (
-      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <circle cx="10" cy="10" r="7" />
-        <path d="M13 7l-1.8 4.2L7 13l1.8-4.2L13 7z" />
-      </svg>
-    ),
-  },
-  {
-    id: "de",
-    short: "Design Eng",
-    label: "Design Engineer",
-    focusId: "skill:design",
-    color: "#8E6BFF",
-    tint: "rgba(142, 107, 255, 0.09)",
-    lead: true,
-    line: "I turn rough ideas into interfaces people trust, owning everything from visual craft to production code.",
-    keywords: ["Design Systems", "Interaction Craft", "Next.js & React", "3D & Canvas", "Mobile Web"],
-    icon: (
-      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M12.5 3.5l4 4-8.5 8.5H4v-4l8.5-8.5z" />
-        <path d="M10.5 5.5l4 4" />
-      </svg>
-    ),
-  },
-  {
-    id: "growth",
-    short: "Growth",
-    label: "Growth & Launch",
-    focusId: "blog",
-    color: "#F59E0B",
-    tint: "rgba(245, 158, 11, 0.09)",
-    line: "I shape the public story around the product, from landing pages and clear docs to search, AI discoverability, and demos.",
-    keywords: ["SEO & AEO", "llms.txt", "Launch Writing", "Product Demos", "Docs & Positioning"],
-    icon: (
-      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M3.5 14.5l4.5-4.5 3 3 5.5-6" />
-        <path d="M12.5 7h4v4" />
-      </svg>
-    ),
-  },
-  {
-    id: "infra",
-    short: "Infra",
-    label: "Infrastructure",
-    focusId: "work",
-    color: "#12B886",
-    tint: "rgba(18, 184, 134, 0.08)",
-    line: "I wire up the unglamorous plumbing that keeps software alive, from billing and spend limits to smooth releases.",
-    keywords: ["Stripe & Credit Ledgers", "Spend Guardrails", "Rate Limiting", "Postgres", "CI/CD & Cloud"],
-    icon: (
-      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <rect x="3.5" y="4" width="13" height="4.5" rx="1.5" />
-        <rect x="3.5" y="11.5" width="13" height="4.5" rx="1.5" />
-        <circle cx="6.5" cy="6.25" r="0.6" fill="currentColor" />
-        <circle cx="6.5" cy="13.75" r="0.6" fill="currentColor" />
-      </svg>
-    ),
-  },
-];
+const HAT_ICONS: Record<string, ReactNode> = {
+  ai: (
+    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M10 2.5l1.6 4.1 4.1 1.6-4.1 1.6L10 14l-1.6-4.2-4.1-1.6 4.1-1.6L10 2.5z" />
+      <path d="M15.5 13.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" />
+    </svg>
+  ),
+  product: (
+    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="10" cy="10" r="7" />
+      <path d="M13 7l-1.8 4.2L7 13l1.8-4.2L13 7z" />
+    </svg>
+  ),
+  de: (
+    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12.5 3.5l4 4-8.5 8.5H4v-4l8.5-8.5z" />
+      <path d="M10.5 5.5l4 4" />
+    </svg>
+  ),
+  growth: (
+    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3.5 14.5l4.5-4.5 3 3 5.5-6" />
+      <path d="M12.5 7h4v4" />
+    </svg>
+  ),
+  infra: (
+    <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="3.5" y="4" width="13" height="4.5" rx="1.5" />
+      <rect x="3.5" y="11.5" width="13" height="4.5" rx="1.5" />
+      <circle cx="6.5" cy="6.25" r="0.6" fill="currentColor" />
+      <circle cx="6.5" cy="13.75" r="0.6" fill="currentColor" />
+    </svg>
+  ),
+};
+
+const HATS: HatTag[] = HAT_DATA.map((hat) => ({
+  ...hat,
+  icon: HAT_ICONS[hat.id],
+}));
 
 const EXTERNAL_FOCUS_TO_HAT: Record<string, string> = {
   work: "ai",

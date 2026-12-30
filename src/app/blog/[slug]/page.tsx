@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import BlogShell from "@/components/BlogShell";
+import { JsonLd, blogPostJsonLd } from "@/components/JsonLd";
 import { BlogLink } from "@/components/blog/BlogLink";
 import { AutonomyBoundaryDiagram, BuilderLoopDiagram, ChatVsUiDiagram } from "@/components/blog/TandemDiagrams";
 import { site } from "@/content/site";
@@ -54,6 +55,7 @@ async function Post({ params }: { params: Promise<{ slug: string }> }) {
   if (!post) notFound();
   return (
     <article className="rise mt-14 min-[900px]:mt-20" style={{ "--i": 1 } as React.CSSProperties}>
+      <JsonLd data={blogPostJsonLd(post.meta)} />
       <p className="font-dot text-sm font-black text-muted">
         {formatDate(post.meta.date)}, {post.meta.minutes} min read
       </p>

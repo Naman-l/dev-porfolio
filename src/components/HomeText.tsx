@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "motion/react";
-import { projects, site } from "@/content/site";
+import { earlierWork, hats, projects, site } from "@/content/site";
 import { isShown, travel, useStore } from "@/lib/store";
 import { sfx } from "@/lib/sound";
 import type { PostMeta } from "@/lib/types";
@@ -124,31 +125,116 @@ export default function HomeText({ posts }: { posts: PostMeta[] }) {
         <motion.section variants={item} data-reveal className="origin-top">
           <HatRack />
         </motion.section>
+
+        {/* Full semantic dossier for screen readers, non-JS browsers, and AI crawlers */}
+        <section aria-label="Full portfolio summary" className="sr-only">
+          <h2>Capabilities &amp; Five Hats</h2>
+          <ul>
+            {hats.map((hat) => (
+              <li key={hat.id}>
+                <h3>{hat.label}</h3>
+                <p>{hat.line}</p>
+                <p>Keywords: {hat.keywords.join(", ")}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h2>Featured Projects</h2>
+          <ul>
+            {projects.map((project) => (
+              <li key={project.name}>
+                <h3>
+                  {project.name} ({project.year})
+                </h3>
+                <p>{project.tagline}</p>
+                {project.description && <p>{project.description}</p>}
+                {project.role && <p>Role: {project.role}</p>}
+                {project.builtWith && <p>Built with: {project.builtWith.join(", ")}</p>}
+                <p>
+                  <a href={project.primaryLink.href}>{project.primaryLink.label}</a>
+                  {project.secondaryLink && (
+                    <>
+                      {" · "}
+                      <a href={project.secondaryLink.href}>{project.secondaryLink.label}</a>
+                    </>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <h2>Selected Earlier Work (2021–2025)</h2>
+          <ul>
+            {earlierWork.map((entry) => (
+              <li key={entry.title}>
+                {entry.title} at {entry.company} ({entry.period}) — {entry.outcome}
+              </li>
+            ))}
+          </ul>
+
+          {posts.length > 0 && (
+            <>
+              <h2>Recent Notes &amp; Case Studies</h2>
+              <ul>
+                {posts.map((post) => (
+                  <li key={post.slug}>
+                    <a href={`/blog/${post.slug}`}>{post.title}</a> ({post.date}) — {post.summary}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          <h2>When to Use This Portfolio</h2>
+          <ul>
+            {site.whenToUse.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <h2>Location, Contact &amp; Machine-Readable Links</h2>
+          <p>
+            Based in {site.city}, {site.region}, {site.country} ({site.timezone}). Email{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>. Machine-readable versions available at{" "}
+            <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a>,{" "}
+            <a href="/api/profile.json">/api/profile.json</a>, and via Accept: text/markdown on any page.
+          </p>
+        </section>
       </div>
 
-      <motion.footer variants={item} data-reveal className="flex origin-top flex-wrap items-center gap-x-5 gap-y-2 pt-8 text-sm tracking-[-0.016em]">
-        <button
-          type="button"
+      <motion.footer variants={item} data-reveal className="flex origin-top flex-wrap items-center gap-x-4 gap-y-2 pt-8 text-sm tracking-[-0.016em]">
+        <Link
+          href="/projects"
           {...point("work")}
           className={`${link} font-medium`}
-          onClick={() => {
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
             sfx.click();
-            travel("work");
+            travel("work", { x: e.clientX, y: e.clientY });
           }}
         >
           Projects ({projects.length})
-        </button>
-        <button
-          type="button"
+        </Link>
+        <Link
+          href="/blog"
           {...point("blog")}
           className={`${link} font-medium`}
-          onClick={() => {
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
             sfx.click();
-            travel("/blog");
+            travel("/blog", { x: e.clientX, y: e.clientY });
           }}
         >
           Blog{posts.length ? ` (${posts.length})` : ""}
-        </button>
+        </Link>
+        <Link href="/about" className={link}>
+          About
+        </Link>
+        <Link href="/contact" className={link} {...point("hi")}>
+          Contact
+        </Link>
         {site.socials.map((s) => (
           <a key={s.key} href={s.url} target="_blank" rel="noreferrer" className={link} {...point(`social:${s.key}`)}>
             {s.label}
@@ -156,6 +242,12 @@ export default function HomeText({ posts }: { posts: PostMeta[] }) {
         ))}
         <a href={`mailto:${site.email}`} className={link} {...point("hi")}>
           Email
+        </a>
+        <Link href="/privacy" className={`${link} text-muted`}>
+          Privacy
+        </Link>
+        <a href="/llms.txt" className={`${link} font-mono text-xs text-muted`}>
+          llms.txt
         </a>
         <span className="ml-auto">
           <SoundToggle />

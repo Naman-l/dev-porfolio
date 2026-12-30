@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogShell from "@/components/BlogShell";
+import { JsonLd, blogIndexJsonLd } from "@/components/JsonLd";
 import { site } from "@/content/site";
 import { getPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/types";
@@ -30,6 +31,7 @@ export default function BlogIndex() {
   const posts = getPosts();
   return (
     <BlogShell back="/" backLabel="Back to the signpost">
+      <JsonLd data={blogIndexJsonLd(posts)} />
       <header className="mt-16 min-[900px]:mt-24">
         <h1 className="text-[clamp(4.5rem,13vw,9.25rem)] font-bold leading-[0.86] tracking-[-0.065em]">
           <span className="unmask">

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { earlierWork, projects, type Project, type ProjectLink } from "@/content/site";
@@ -189,17 +190,19 @@ function ActionLink({ link, primary }: { link: ProjectLink; primary?: boolean })
 
   if (internal) {
     return (
-      <button
-        type="button"
-        onClick={() => {
+      <Link
+        href={link.href}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
           sfx.click();
-          travel(link.href);
+          travel(link.href, { x: e.clientX, y: e.clientY });
         }}
         className={style}
       >
         {link.label}
         {icon}
-      </button>
+      </Link>
     );
   }
 
@@ -261,19 +264,21 @@ export default function WorkPanel() {
         variants={item}
         className="pointer-events-none flex h-[23svh] min-h-[10.625rem] shrink-0 origin-top flex-col justify-between px-6 pb-5 pt-5 min-[900px]:pointer-events-auto min-[900px]:h-auto min-[900px]:min-h-0 min-[900px]:flex-row min-[900px]:items-center min-[900px]:justify-start min-[900px]:gap-4 min-[900px]:p-0"
       >
-        <button
-          type="button"
+        <Link
+          href="/"
           aria-label="Back to the signpost"
-          onClick={() => {
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
             sfx.click();
-            travel(null);
+            travel(null, { x: e.clientX, y: e.clientY });
           }}
           className="pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white shadow-[0_1px_0_rgba(20,32,74,0.08),0_0_0_1px_rgba(20,32,74,0.06)] transition-transform hover:-translate-x-1 active:scale-90"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M14.5 6l-6 6 6 6" />
           </svg>
-        </button>
+        </Link>
         <h1 className="hidden text-[clamp(2.125rem,3.6vw,3.125rem)] font-semibold leading-none tracking-[-0.045em] min-[900px]:block">Projects</h1>
       </motion.div>
 

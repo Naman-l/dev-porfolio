@@ -4,9 +4,6 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: {
-    turbopackPluginRuntimeStrategy: "workerThreads",
-  },
   outputFileTracingIncludes: {
     "/api/markdown": ["./content/blog/**/*"],
     "/llms.txt": ["./content/blog/**/*"],
@@ -16,7 +13,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/((?!_next/static|_next/image|favicon\\.ico|icon\\.svg|work/|social/).*)",
+        source: "/:path*",
         headers: [{ key: "Vary", value: "Accept" }],
       },
     ];

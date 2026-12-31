@@ -81,7 +81,7 @@ export const site = {
   /** The second line is built from the three skills below: "My work sits between Product, Engineering and Design." */
   sublineStart: "My work sits between",
   about: [
-    "Right now, I lead product and engineering for Tandem at Joveo, turning hiring from passive dashboards into a prompt-to-hire agent with strict human-in-the-loop guardrails. Outside of work, I build agent harnesses, evals, and full-stack AI tools—sweating the interface craft and small details so software feels obvious to trust. I also love editing videos and tinkering with everything AI.",
+    "Right now, I lead product engineering for Tandem at Joveo. I'm a tech lead building a prompt-to-hire solution, an AI recruiter at heart. Outside of work, I build agent harnesses and full-stack AI tools. I also love making videos and tinkering with everything AI.",
   ],
   /** Each skill gets its own sign on the pole. Keep the three keys and short labels for the 3D signs. */
   skills: [

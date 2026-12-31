@@ -127,17 +127,18 @@ export function travel(target: string | null, from?: { x: number; y: number }) {
   if (store.trans) return;
   cancelBlur();
   const blog = Boolean(target?.startsWith("/blog")) || target === "/";
+  const careers = Boolean(target?.startsWith("/careers"));
   store.set({
     focus: null,
     cardHover: false,
     hot: null,
-  stop: 0,
+    stop: 0,
     trans: {
       key: performance.now(),
       target,
       x: from?.x ?? lastPointer.x,
       y: from?.y ?? lastPointer.y,
-      color: blog ? "#12B886" : "#FF5236",
+      color: careers ? "#2F7BFF" : blog ? "#12B886" : "#FF5236",
       back: target === null || target === "/",
       stage: "cover",
     },

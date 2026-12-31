@@ -31,6 +31,32 @@ export type EarlierWork = {
   period: string;
 };
 
+export type CareerRole = {
+  title: string;
+  period: string;
+  current?: boolean;
+  headline: string;
+  summary: string;
+  highlights: string[];
+  link?: ProjectLink;
+};
+
+export type CareerStop = {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  color: string;
+  shade: string;
+  current?: boolean;
+  headline: string;
+  summary: string;
+  highlights: string[];
+  link?: ProjectLink;
+  roles?: CareerRole[];
+};
+
 export type Hat = {
   id: string;
   short: string;
@@ -235,5 +261,104 @@ export const earlierWork: EarlierWork[] = [
     company: "OfBusiness",
     outcome: "40% faster portal workflows, 60% faster onboarding, +35% approvals",
     period: "2021–22",
+  },
+];
+
+export const careers: CareerStop[] = [
+  {
+    id: "joveo",
+    company: "Joveo",
+    role: "Technical Lead",
+    period: "2022 — Present",
+    location: "Bengaluru, India",
+    color: "#2F7BFF",
+    shade: "#184FC4",
+    current: true,
+    headline: "Leading Tandem 0→1, internal AI platform, and flagship revenue software.",
+    summary:
+      "Leading product and engineering for Tandem—taking a prompt-to-hire AI recruiting agent from early prototype to public launch and mobile web in a two-person core team. Previously built Joveo's internal AI Developer Platform & Design System (100+ users, NPS 32 → 67) and architected a flagship revenue product driving 12% of company revenue.",
+    highlights: [
+      "Tandem 0→1 launch (chat + structured UI, WhatsApp agent, Stripe credit ledger, EU AI Act HITL guardrails)",
+      "AI Developer Platform & Design System (100+ internal users, 10× faster prototyping, NPS 32 → 67)",
+      "Flagship revenue product driving 12% of company revenue",
+    ],
+    link: { label: "Read Tandem Case Study", href: "/blog/building-tandem" },
+    roles: [
+      {
+        title: "Technical Lead",
+        period: "2025 — Present",
+        current: true,
+        headline: "Leading Tandem 0→1 — from early prototype to public launch and mobile web.",
+        summary:
+          "Leading product and engineering for Tandem in a lean two-person core team—architecting the chat-first workspace, structured agent cards, WhatsApp recruiter agent, Stripe credit-wallet billing, and GDPR / EU AI Act human-in-the-loop guardrails with zero auto-rejections.",
+        highlights: [
+          "Tandem 0→1 public launch",
+          "WhatsApp recruiter agent",
+          "Stripe credit-wallet billing",
+          "EU AI Act / GDPR HITL guardrails",
+        ],
+        link: { label: "Read Tandem Case Study", href: "/blog/building-tandem" },
+      },
+      {
+        title: "Senior Software Engineer",
+        period: "2024 — 2025",
+        headline: "Built Joveo's internal AI Developer Platform & Design System.",
+        summary:
+          "Led architecture and adoption across engineering teams—accelerating prototyping 10× for 100+ internal users and lifting platform NPS from 32 to 67 while scaling core frontend infrastructure.",
+        highlights: [
+          "100+ internal users",
+          "10× faster prototyping",
+          "NPS 32 → 67",
+          "AI Developer Platform & Design System",
+        ],
+      },
+      {
+        title: "Software Engineer",
+        period: "2022 — 2024",
+        headline: "Architected and scaled Joveo's flagship revenue product.",
+        summary:
+          "Joined as a Software Engineer and helped architect and lead the frontend for a flagship product driving 12% of company revenue—building the product sense and engineering velocity behind two consecutive promotions.",
+        highlights: [
+          "12% of company revenue",
+          "Flagship product frontend",
+          "Core web engineering",
+        ],
+      },
+    ],
+  },
+  {
+    id: "ofbusiness",
+    company: "OfBusiness",
+    role: "Software Engineer",
+    period: "2021 — 2022",
+    location: "Gurugram, India",
+    color: "#12B886",
+    shade: "#0A8761",
+    headline: "High-speed B2B logistics and fintech workflows at scale.",
+    summary:
+      "Built core logistics and fintech dashboards powering high-volume B2B commerce and credit operations—turning dense operational portals into fast, reliable tools that teams could move through without friction.",
+    highlights: [
+      "40% faster portal workflows",
+      "60% faster onboarding",
+      "+35% approval throughput",
+      "Logistics & FinTech dashboards",
+    ],
+  },
+  {
+    id: "zostel",
+    company: "Zostel",
+    role: "Software Engineering Intern",
+    period: "Internship",
+    location: "India",
+    color: "#F59E0B",
+    shade: "#C27204",
+    headline: "Where shipping real user-facing software started.",
+    summary:
+      "Got my first taste of production engineering at India's iconic backpacker hostel and travel network—working on real customer-facing web flows, learning to ship quickly in a lean startup environment, and discovering how much interface quality shapes user trust.",
+    highlights: [
+      "First production web features",
+      "Consumer travel flows",
+      "Startup velocity & ownership",
+    ],
   },
 ];

@@ -1,4 +1,4 @@
-import { earlierWork, hats, projects, site } from "@/content/site";
+import { careers, earlierWork, hats, projects, site } from "@/content/site";
 import { getPost, getPosts } from "@/lib/blog";
 
 const DIAGRAM_REPLACEMENTS: Record<string, string> = {
@@ -107,6 +107,7 @@ ${socialLines}
 - [llms-full.txt](${abs("/llms-full.txt")}) — Complete single-file portfolio + all full blog posts
 - [Profile JSON API](${abs("/api/profile.json")}) — Structured JSON data of everything on this portfolio
 - [Projects](${abs("/projects")}) — Detailed project showcase
+- [Careers](${abs("/careers")}) — Career journey across Joveo, OfBusiness, and Zostel
 - [Blog / Notes](${abs("/blog")}) — Articles on AI-native product building
 - [RSS Feed](${abs("/blog/rss.xml")}) — Blog RSS 2.0 feed
 - [About](${abs("/about")}) — Background and craft
@@ -210,6 +211,28 @@ ${cleanMdxForAgents(post.content)}
 ---
 
 More from ${site.fullName}: [All Notes](${abs("/blog")}) · [Projects](${abs("/projects")}) · [Home](${site.url}) · [llms.txt](${abs("/llms.txt")})
+`;
+}
+
+export function renderCareersMarkdown(): string {
+  const blocks = careers
+    .map(
+      (stop) =>
+        `## ${stop.company} (${stop.period})\n\n- **Role:** ${stop.role}\n- **Location:** ${stop.location}\n\n**${stop.headline}**\n\n${stop.summary}\n\nHighlights:\n${stop.highlights.map((h) => `- ${h}`).join("\n")}${stop.link ? `\n\nLink: [${stop.link.label}](${abs(stop.link.href)})` : ""}`,
+    )
+    .join("\n\n---\n\n");
+
+  return `# Career Journey — ${site.fullName}
+
+> Joveo (Technical Lead) · OfBusiness · Zostel: from leading 0→1 AI-native product and engineering back to where shipping started.
+
+Canonical URL: ${abs("/careers")}
+
+${blocks}
+
+---
+
+Back to [Home](${site.url}) · [Projects](${abs("/projects")}) · [llms.txt](${abs("/llms.txt")})
 `;
 }
 
@@ -376,6 +399,7 @@ To consume any page on this site cleanly as an AI agent, either:
 
 - [Home](${site.url}): Overview of ${site.fullName}, bio, 5-hat stack, featured work, and links.
 - [Projects](${abs("/projects")}): Detailed case notes on Tandem, Selective Escalation Framework, AgentShopper, and earlier work.
+- [Careers](${abs("/careers")}): Career journey across Joveo (Technical Lead), OfBusiness, and Zostel (Intern).
 - [Blog / Notes](${abs("/blog")}): Essays on AI-native product building, agent reliability, and shipping 0→1 software.
 - [About](${abs("/about")}): Full background, five capability pillars, and 2021–2025 career highlights.
 - [Contact](${abs("/contact")}): Email (${site.email}), LinkedIn, X, and Bengaluru timezone details.
@@ -417,6 +441,8 @@ export function renderLlmsFullTxt(): string {
     renderAboutMarkdown(),
     "================================================================================",
     renderProjectsMarkdown(),
+    "================================================================================",
+    renderCareersMarkdown(),
     "================================================================================",
     renderContactMarkdown(),
     "================================================================================",
@@ -468,10 +494,12 @@ export function buildProfileJson() {
       images: p.images?.map(abs),
     })),
     earlierWork,
+    careers,
     posts,
     endpoints: {
       home: site.url,
       projects: abs("/projects"),
+      careers: abs("/careers"),
       blog: abs("/blog"),
       about: abs("/about"),
       contact: abs("/contact"),
@@ -498,6 +526,7 @@ export function resolveMarkdownForPath(rawPath: string): { status: 200 | 404; ma
 
   if (clean === "/") return { status: 200, markdown: renderHomeMarkdown() };
   if (clean === "/projects") return { status: 200, markdown: renderProjectsMarkdown() };
+  if (clean === "/careers") return { status: 200, markdown: renderCareersMarkdown() };
   if (clean === "/blog") return { status: 200, markdown: renderBlogIndexMarkdown() };
   if (clean === "/about") return { status: 200, markdown: renderAboutMarkdown() };
   if (clean === "/contact") return { status: 200, markdown: renderContactMarkdown() };

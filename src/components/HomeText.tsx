@@ -229,6 +229,19 @@ export default function HomeText({ posts }: { posts: PostMeta[] }) {
         >
           Blog{posts.length ? ` (${posts.length})` : ""}
         </Link>
+        <Link
+          href="/careers"
+          {...point("careers")}
+          className={`${link} font-medium`}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            sfx.click();
+            travel("/careers", { x: e.clientX, y: e.clientY });
+          }}
+        >
+          Careers
+        </Link>
         <Link href="/about" className={link}>
           About
         </Link>

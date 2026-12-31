@@ -262,7 +262,7 @@ export const stickers: Draw[] = [
 export type DisplayState = { on: boolean; time: string; blink: boolean; ticker: string; offset: number; bars?: number };
 
 export function drawDisplay(ctx: CanvasRenderingContext2D, w: number, h: number, s: DisplayState) {
-  ctx.fillStyle = "#0B1230";
+  ctx.fillStyle = "#121316";
   ctx.fillRect(0, 0, w, h);
   if (!s.on) return;
   ctx.fillStyle = "#5CF2C8";
@@ -291,12 +291,12 @@ export function drawDisplay(ctx: CanvasRenderingContext2D, w: number, h: number,
 
   // Softly fade the ticker into the dark display bezel on both edges.
   const fade = ctx.createLinearGradient(0, 0, w, 0);
-  fade.addColorStop(0, "#0B1230");
-  fade.addColorStop(0.03, "#0B1230");
-  fade.addColorStop(0.16, "rgba(11, 18, 48, 0)");
-  fade.addColorStop(0.84, "rgba(11, 18, 48, 0)");
-  fade.addColorStop(0.97, "#0B1230");
-  fade.addColorStop(1, "#0B1230");
+  fade.addColorStop(0, "#121316");
+  fade.addColorStop(0.03, "#121316");
+  fade.addColorStop(0.16, "rgba(18, 19, 22, 0)");
+  fade.addColorStop(0.84, "rgba(18, 19, 22, 0)");
+  fade.addColorStop(0.97, "#121316");
+  fade.addColorStop(1, "#121316");
   ctx.fillStyle = fade;
   ctx.fillRect(0, h * 0.62, w, h * 0.38);
 }

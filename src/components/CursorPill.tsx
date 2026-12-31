@@ -40,7 +40,7 @@ export default function CursorPill() {
         {label && (
           <motion.span
             key={label}
-            className="absolute left-4 top-5 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-[0.8125rem] font-medium text-white shadow-[0_8px_20px_-8px_rgba(20,32,74,0.6)]"
+            className="absolute left-4 top-5 whitespace-nowrap rounded-full bg-[#141518] px-3 py-1.5 text-[0.8125rem] font-medium text-white shadow-[0_8px_20px_-8px_rgba(0,0,0,0.55)]"
             style={{ originX: 0, originY: 0 }}
             initial={{ scale: 0.3, opacity: 0, rotate: -12 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}

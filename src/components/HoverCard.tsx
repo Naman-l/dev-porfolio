@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { projects, site } from "@/content/site";
+import { careers, projects, site } from "@/content/site";
 import { lofi, sfx } from "@/lib/sound";
 import { travel, useStore } from "@/lib/store";
 import { formatDate } from "@/lib/types";
@@ -162,7 +162,7 @@ function LinkedInCard({ interactive = true }: { interactive?: boolean }) {
 
 function MailCard({ interactive = true }: { interactive?: boolean }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-t-[1.125rem] border border-white/12 bg-[#16181F] text-white shadow-[0_14px_34px_-6px_rgba(0,0,0,0.8)]">
+    <div className="flex h-full flex-col overflow-hidden rounded-t-[1.125rem] border border-white/12 bg-[#18191D] text-white shadow-[0_14px_34px_-6px_rgba(0,0,0,0.8)]">
       <div className="flex items-center justify-between px-3.5 pt-3">
         <span className="grid h-6 w-6 place-items-center rounded-full bg-white/10 text-white/75">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
@@ -267,7 +267,7 @@ function SocialDeck({ active }: { active: "x" | "linkedin" | "hi" }) {
   };
 
   return (
-    <div className="-m-4 flex flex-col bg-[#11131B] pt-3.5">
+    <div className="-m-4 flex flex-col bg-[#111215] pt-3.5">
       <div className="mx-auto flex max-w-[92%] items-center gap-1.5">
         <motion.a
           href={meta.href}
@@ -357,7 +357,7 @@ function SkillDemo({ name }: { name: string }) {
             <circle cx="184" cy="14" r="4.5" fill="#fff" />
           </motion.g>
           <circle cx="84" cy="14" r="4.5" fill="#fff" />
-          <rect x="128" y="8" width="12" height="12" rx="2" fill="#14204A" stroke="#fff" strokeWidth="2" />
+          <rect x="128" y="8" width="12" height="12" rx="2" fill="#141518" stroke="#fff" strokeWidth="2" />
         </motion.g>
       </svg>
     );
@@ -550,7 +550,7 @@ function content(id: string): ReactNode {
             return (
               <motion.span
                 key={p.name}
-                className="absolute left-1/2 top-0 -ml-[2.625rem] flex h-[3.875rem] w-[5.25rem] items-end rounded-xl border-2 border-ink p-1.5 text-[0.625rem] font-bold leading-none text-white shadow-md"
+                className="absolute left-1/2 top-0 -ml-[2.625rem] flex h-[3.875rem] w-[5.25rem] items-end rounded-xl border-2 border-[#141518] p-1.5 text-[0.625rem] font-bold leading-none text-white shadow-md"
                 style={{ backgroundColor: p.color, backgroundImage: picture ? `url(${picture})` : undefined, backgroundSize: "cover" }}
                 initial={{ x: 0, rotate: 0, y: 10 }}
                 animate={{ x: (i - (shown.length - 1) / 2) * 46, rotate: (i - (shown.length - 1) / 2) * 7, y: Math.abs(i - (shown.length - 1) / 2) * 4 }}
@@ -619,6 +619,54 @@ function content(id: string): ReactNode {
           Click to read all notes →
         </button>
       </>
+    );
+  }
+  if (kind === "careers") {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          sfx.click();
+          travel("/careers");
+        }}
+        className="block w-full cursor-pointer text-left"
+      >
+        <Kicker>career journey</Kicker>
+        <p className="mt-0.5 text-[1.1875rem] font-semibold">Careers</p>
+        <ol className="relative mt-3.5 space-y-2.5 pl-4">
+          <span
+            aria-hidden
+            className="absolute bottom-2.5 left-[0.3125rem] top-2.5 w-[2px] rounded-full bg-white/15"
+          />
+          {careers.map((stop, i) => (
+            <motion.li
+              key={stop.id}
+              className="relative rounded-xl bg-white/8 px-3 py-2"
+              initial={{ opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.08 + i * 0.07, type: "spring", stiffness: 400, damping: 26 }}
+            >
+              <span
+                aria-hidden
+                className="absolute -left-[0.95rem] top-3 h-2.5 w-2.5 rounded-full ring-2 ring-[#141518]"
+                style={{ backgroundColor: stop.color }}
+              />
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[0.875rem] font-semibold leading-tight text-white">
+                  {stop.company}
+                </span>
+                <span className="font-dot text-[0.6875rem] font-black text-[#5CF2C8]">
+                  {stop.current ? "NOW" : stop.period}
+                </span>
+              </div>
+              <p className="mt-0.5 text-[0.75rem] leading-snug text-white/65">{stop.role}</p>
+            </motion.li>
+          ))}
+        </ol>
+        <p className="mt-3 text-[0.78125rem] text-white/55 transition-colors hover:text-white">
+          Click to explore full journey →
+        </p>
+      </button>
     );
   }
   if (kind === "me") {
@@ -752,7 +800,7 @@ export default function HoverCard() {
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.12 } }}
             transition={{ type: "spring", stiffness: 460, damping: 24 }}
-            className={`pointer-events-auto absolute left-0 top-0 w-full rounded-[1.625rem] bg-ink text-white shadow-[0_24px_50px_-14px_rgba(20,32,74,0.6)] ${
+            className={`pointer-events-auto absolute left-0 top-0 w-full rounded-[1.625rem] bg-[#141518] text-white ring-1 ring-white/10 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.55)] ${
               side === "left" ? "origin-right" : side === "right" ? "origin-left" : "origin-top"
             }`}
           >
@@ -764,7 +812,7 @@ export default function HoverCard() {
               }`}
             />
             <span
-              className={`pointer-events-none absolute h-4 w-4 rotate-45 rounded-[0.1875rem] bg-ink ${
+              className={`pointer-events-none absolute h-4 w-4 rotate-45 rounded-[0.1875rem] bg-[#141518] ${
                 side === "left" ? "-right-1.5 top-1/2 -mt-2" : side === "right" ? "-left-1.5 top-1/2 -mt-2" : "-top-1.5 left-1/2 -ml-2"
               }`}
             />

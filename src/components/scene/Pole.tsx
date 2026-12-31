@@ -284,6 +284,7 @@ export default function Pole() {
       blog: drawArrow("Blog", "", COLORS.mint, 0.17 / 0.94),
       skills: site.skills.map((s, i) => drawSkill(s.key, s.label, SKILL_COLORS[i % 3])),
       blades: site.socials.map((s, i) => drawBlade(s.label, BLADE_COLORS[i % 3])),
+      careers: drawBlade("Careers", COLORS.sky),
       hi: drawText("say hi"),
       tag: drawTag("new"),
       workLive: liveArrow(COLORS.tomato),
@@ -346,7 +347,7 @@ export default function Pole() {
           <cylinderGeometry args={[0.076, 0.077, 0.3, 32, 1, true]} />
         </Label>
         {/* Bolted pipe clamps at every sign attachment point */}
-        {[1.44, 1.29, 0.84, 0.36, 0.2, -0.04, -0.2, -0.44, -0.72, -1.04].map((y) => (
+        {[1.46, 1.32, 1.12, 0.84, 0.36, 0.2, -0.04, -0.2, -0.44, -0.72, -1.04].map((y) => (
           <Clamp key={y} y={y} />
         ))}
       </Sign>
@@ -403,7 +404,7 @@ export default function Pole() {
             key={social.key}
             id={`social:${social.key}`}
             order={7 + i * 2}
-            position={[0, 1.44 - i * 0.15, 0]}
+            position={[0, 1.46 - i * 0.14, 0]}
             rotation={[0, [-0.25, 0.3, 0.5][i], 0]}
             onSelect={() => window.open(social.url, "_blank", "noopener,noreferrer")}
           >
@@ -415,7 +416,14 @@ export default function Pole() {
         );
       })}
 
-      <Sign id="display" order={10} hover position={[0, -0.72, 0]} rotation={[0, 0.2, 0]}>
+      <Sign id="careers" order={10} position={[0, 1.12, 0]} rotation={[0, 0.26, -0.015]} onSelect={() => travel("/careers")}>
+        <Solid color={HARDWARE} {...METAL} position={[-0.14, 0, 0.045]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.014, 0.014, 0.3, 16]} />
+        </Solid>
+        <Plate shape={shapes.blade} size={[0.6, 0.13]} draw={faces.careers} depth={0.044} rim={0.018} bevel={0.01} position={[-0.51, 0, 0.088]} />
+      </Sign>
+
+      <Sign id="display" order={11} hover position={[0, -0.72, 0]} rotation={[0, 0.2, 0]}>
         <Display />
       </Sign>
 

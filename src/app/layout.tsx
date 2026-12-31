@@ -24,11 +24,13 @@ export const metadata: Metadata = {
   creator: site.fullName,
   keywords: [
     "Naman Sharma",
-    "Design Engineer",
+    "AI Product Engineer",
+    "Founding Engineer",
     "AI Native Software",
-    "Tandem",
+    "0 to 1 Builder",
     "Agentic UX",
     "Product Engineering",
+    "Tandem",
     "Portfolio",
   ],
   alternates: {

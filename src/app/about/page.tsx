@@ -4,7 +4,7 @@ import BlogShell from "@/components/BlogShell";
 import { earlierWork, hats, projects, site } from "@/content/site";
 
 const description =
-  "About Naman Sharma — AI-native builder and Design Engineer leading product, design, and engineering for Tandem at Joveo in Bengaluru, India.";
+  "About Naman Sharma — AI Product Engineer building AI-native software from 0→1, leading product and engineering for Tandem at Joveo in Bengaluru, India.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -55,10 +55,7 @@ export default function AboutPage() {
           <ul>
             {hats.map((hat) => (
               <li key={hat.id}>
-                <strong>
-                  {hat.label}
-                  {hat.lead ? " (Primary craft)" : ""}:
-                </strong>{" "}
+                <strong>{hat.label}:</strong>{" "}
                 {hat.line} <em>({hat.keywords.join(", ")})</em>
               </li>
             ))}

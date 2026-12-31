@@ -22,11 +22,13 @@ const address = {
 export function homeJsonLd() {
   const knowsAbout = Array.from(
     new Set([
+      "AI Product Engineering",
       "AI-Native Software",
-      "Design Engineering",
-      "Agentic UX",
+      "Agentic Systems",
+      "LLM Evaluations",
       "Human-in-the-Loop AI",
       "Product Engineering",
+      "Interface Craft",
       "Tandem",
       "Next.js",
       "TypeScript",
@@ -44,7 +46,7 @@ export function homeJsonLd() {
         alternateName: site.name,
         url: site.url,
         email: `mailto:${site.email}`,
-        jobTitle: "AI-Native Builder & Design Engineer",
+        jobTitle: "AI Product Engineer & 0→1 Builder",
         description: site.description,
         address,
         sameAs: site.socials.map((s) => s.url),
@@ -59,7 +61,7 @@ export function homeJsonLd() {
       {
         "@type": "Organization",
         "@id": `${site.url}/#organization`,
-        name: `${site.fullName} — AI-Native Software & Design Engineering`,
+        name: `${site.fullName} — AI Product Engineering & 0→1 Software`,
         url: site.url,
         email: site.email,
         description: site.description,
@@ -183,7 +185,7 @@ export function blogPostJsonLd(post: PostMeta) {
     },
     publisher: {
       "@type": "Organization",
-      name: `${site.fullName} — AI-Native Software & Design Engineering`,
+      name: `${site.fullName} — AI Product Engineering & 0→1 Software`,
       url: site.url,
     },
   };

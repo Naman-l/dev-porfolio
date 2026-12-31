@@ -75,6 +75,44 @@ const ITEMS: DockItem[] = [
     ),
   },
   {
+    id: "agentic",
+    label: "Agents & Code",
+    pillColor: "#2F7BFF",
+    bg: "#2F7BFF",
+    shade: "#184FC4",
+    tilt: 4,
+    focusId: "skill:code",
+    art: (
+      // Code frame + agent sparkle
+      <g>
+        <rect x="15" y="18" width="34" height="28" rx="6" fill="#FFFDF8" />
+        <rect x="19" y="22" width="26" height="20" rx="3" fill="#14204A" />
+        <path d="M27 28l-4 4 4 4M37 28l4 4-4 4" stroke="#5CF2C8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M33.5 26.5l-3 11" stroke="#FFD23F" strokeWidth="2.8" strokeLinecap="round" />
+        <path d="M48 13l1.4 3.6L53 18l-3.6 1.4L48 23l-1.4-3.6L43 18l3.6-1.4z" fill="#FFD23F" />
+      </g>
+    ),
+  },
+  {
+    id: "product",
+    label: "0→1 Product",
+    pillColor: "#F46EB0",
+    bg: "#F46EB0",
+    shade: "#C43B82",
+    tilt: -3,
+    focusId: "skill:product",
+    art: (
+      // Retro launch rocket
+      <g>
+        <path d="M27 42l-5 5 1-8 4 3zM37 42l5 5-1-8-4 3z" fill="#FF5236" />
+        <path d="M32 14c-6 5-9 13-9 22l4 5h10l4-5c0-9-3-17-9-22z" fill="#FFFDF8" />
+        <path d="M28.5 19c1.2-1.8 2.4-3.5 3.5-5 1.1 1.5 2.3 3.2 3.5 5h-7z" fill="#FF5236" />
+        <circle cx="32" cy="29" r="4.2" fill="#2F7BFF" stroke="#FFD23F" strokeWidth="2" />
+        <path d="M29 42c1 4 2 6.5 3 8.5 1-2 2-4.5 3-8.5z" fill="#FFD23F" />
+      </g>
+    ),
+  },
+  {
     id: "design",
     label: "Design",
     pillColor: "#8E6BFF",
@@ -94,44 +132,6 @@ const ITEMS: DockItem[] = [
         <circle cx="42" cy="27.5" r="3.2" fill="#2ED3A6" />
         <circle cx="24.5" cy="36.5" r="3.2" fill="#2F7BFF" />
         <circle cx="34.5" cy="40.5" r="3" fill="#8E6BFF" />
-      </g>
-    ),
-  },
-  {
-    id: "agentic",
-    label: "Agents & Code",
-    pillColor: "#2F7BFF",
-    bg: "#2F7BFF",
-    shade: "#184FC4",
-    tilt: -3,
-    focusId: "skill:code",
-    art: (
-      // Code frame + agent sparkle
-      <g>
-        <rect x="15" y="18" width="34" height="28" rx="6" fill="#FFFDF8" />
-        <rect x="19" y="22" width="26" height="20" rx="3" fill="#14204A" />
-        <path d="M27 28l-4 4 4 4M37 28l4 4-4 4" stroke="#5CF2C8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <path d="M33.5 26.5l-3 11" stroke="#FFD23F" strokeWidth="2.8" strokeLinecap="round" />
-        <path d="M48 13l1.4 3.6L53 18l-3.6 1.4L48 23l-1.4-3.6L43 18l3.6-1.4z" fill="#FFD23F" />
-      </g>
-    ),
-  },
-  {
-    id: "product",
-    label: "0→1 Product",
-    pillColor: "#F46EB0",
-    bg: "#F46EB0",
-    shade: "#C43B82",
-    tilt: 4,
-    focusId: "skill:product",
-    art: (
-      // Retro launch rocket
-      <g>
-        <path d="M27 42l-5 5 1-8 4 3zM37 42l5 5-1-8-4 3z" fill="#FF5236" />
-        <path d="M32 14c-6 5-9 13-9 22l4 5h10l4-5c0-9-3-17-9-22z" fill="#FFFDF8" />
-        <path d="M28.5 19c1.2-1.8 2.4-3.5 3.5-5 1.1 1.5 2.3 3.2 3.5 5h-7z" fill="#FF5236" />
-        <circle cx="32" cy="29" r="4.2" fill="#2F7BFF" stroke="#FFD23F" strokeWidth="2" />
-        <path d="M29 42c1 4 2 6.5 3 8.5 1-2 2-4.5 3-8.5z" fill="#FFD23F" />
       </g>
     ),
   },

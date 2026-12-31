@@ -47,10 +47,7 @@ export function renderHomeMarkdown(): string {
     .join("\n\n");
 
   const hatLines = hats
-    .map(
-      (h) =>
-        `- **${h.label}${h.lead ? " (Primary craft)" : ""}:** ${h.line} *(Focus: ${h.keywords.join(", ")})*`,
-    )
+    .map((h) => `- **${h.label}:** ${h.line} *(Focus: ${h.keywords.join(", ")})*`)
     .join("\n");
 
   const earlierLines = earlierWork
@@ -71,7 +68,7 @@ export function renderHomeMarkdown(): string {
 > ${site.description}
 
 - **Canonical URL:** ${site.url}
-- **Role:** Product, Design & Engineering Lead for Tandem at Joveo
+- **Role:** AI Product Engineer · Leading product & engineering for Tandem at Joveo
 - **Location:** ${site.city}, ${site.region}, ${site.country} (${site.timezone})
 - **Email:** ${site.email}
 
@@ -275,7 +272,7 @@ ${socialLines}
 
 ## What to Reach Out About
 
-- AI-native product leadership, Design Engineering, or 0→1 AI Product Engineering roles and collaborations.
+- Founding Engineer, AI Product Engineer, or 0→1 AI product leadership roles and collaborations globally.
 - Human-in-the-loop agent UX, agent evaluation harnesses, and reliability guardrails.
 - Questions or demos related to Tandem, Selective Escalation Framework, or AgentShopper.
 - Technical writing, podcasts, or talks on frontend-to-product engineering and applied AI.
@@ -339,7 +336,7 @@ The requested path \`${pathname}\` does not exist on **${site.fullName}'s** port
 - [llms.txt](${abs("/llms.txt")}) — AI agent index and when-to-use guidance
 - [llms-full.txt](${abs("/llms-full.txt")}) — Full single-file portfolio and all blog posts
 - [Projects](${abs("/projects")}) — Tandem, Selective Escalation Framework, AgentShopper, and earlier work
-- [Blog / Notes](${abs("/blog")}) — Articles on AI-native product building and design engineering
+- [Blog / Notes](${abs("/blog")}) — Articles on AI-native product building, agent reliability, and shipping 0→1 software
 - [About](${abs("/about")}) — Background, capabilities, and career highlights
 - [Contact](${abs("/contact")}) — Email (${site.email}), LinkedIn, and X
 - [Privacy Policy](${abs("/privacy")}) — Privacy and AI crawler policy
@@ -379,7 +376,7 @@ To consume any page on this site cleanly as an AI agent, either:
 
 - [Home](${site.url}): Overview of ${site.fullName}, bio, 5-hat stack, featured work, and links.
 - [Projects](${abs("/projects")}): Detailed case notes on Tandem, Selective Escalation Framework, AgentShopper, and earlier work.
-- [Blog / Notes](${abs("/blog")}): Essays on AI-native product building, agent reliability, and design engineering.
+- [Blog / Notes](${abs("/blog")}): Essays on AI-native product building, agent reliability, and shipping 0→1 software.
 - [About](${abs("/about")}): Full background, five capability pillars, and 2021–2025 career highlights.
 - [Contact](${abs("/contact")}): Email (${site.email}), LinkedIn, X, and Bengaluru timezone details.
 - [Privacy Policy](${abs("/privacy")}): Data storage, external calls, and open AI crawler policy.

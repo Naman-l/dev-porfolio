@@ -12,9 +12,9 @@ const FONT_FAMILY =
 const HOME_TAGS = [
   { label: "AI & Systems", color: "#2F7BFF" },
   { label: "Product", color: "#FF5FA2" },
-  { label: "Design Eng", color: "#8E6BFF" },
-  { label: "Growth", color: "#D97706" },
   { label: "Infra", color: "#0D9488" },
+  { label: "Design & UX", color: "#8E6BFF" },
+  { label: "Growth", color: "#D97706" },
 ];
 
 const POST_ACCENTS: Record<string, { color: string; label: string }> = {
@@ -285,7 +285,7 @@ export function renderProjectsOg() {
         footerRight={`${getHost()}/projects`}
         footerLeft={
           <span style={{ fontSize: "18px", fontWeight: 600, color: "#55607A" }}>
-            Product · Design Engineering · AI & Infra
+            AI & Systems · 0→1 Product · Full-Stack Infra
           </span>
         }
       >
@@ -310,7 +310,7 @@ export function renderProjectsOg() {
                 maxWidth: "820px",
               }}
             >
-              AI-native software built from 0→1 across product, design systems,
+              AI-native software built from 0→1 across agent systems, product UX,
               and full-stack infra.
             </div>
           </div>
@@ -405,7 +405,7 @@ export function renderBlogIndexOg() {
   return new ImageResponse(
     (
       <Frame
-        subtitle="Writing · Product, AI & Design Engineering"
+        subtitle="Writing · AI Products, Agents & Engineering"
         badge={`${posts.length} Published Notes`}
         accentColor="#2ED3A6"
         footerRight={`${getHost()}/blog`}

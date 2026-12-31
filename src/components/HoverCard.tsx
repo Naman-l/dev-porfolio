@@ -150,7 +150,7 @@ function LinkedInCard({ interactive = true }: { interactive?: boolean }) {
           </svg>
         </div>
         <p className="mt-0.5 line-clamp-2 text-[0.71875rem] leading-snug text-[#4B5563]">
-          AI Product &amp; Design Engineer at Joveo · Building Tandem
+          AI Product Engineer at Joveo · Building Tandem
         </p>
         <p className="mt-auto pt-1.5 text-[0.6875rem] text-[#6B7280]">
           Bengaluru, India · <span className="font-semibold text-[#0A66C2]">500+ connections</span>

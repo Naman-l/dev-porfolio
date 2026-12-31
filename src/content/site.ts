@@ -37,8 +37,8 @@ export type Hat = {
   label: string;
   focusId: string;
   color: string;
+  shade: string;
   tint: string;
-  lead?: boolean;
   line: string;
   keywords: string[];
 };
@@ -46,23 +46,23 @@ export type Hat = {
 export const site = {
   name: "Naman",
   fullName: "Naman Sharma",
-  title: "Naman Sharma — AI-Native Builder & Design Engineer",
+  title: "Naman Sharma — AI Product Engineer & 0→1 Builder",
   description:
-    "I build and design AI native software. Leading product, design, and engineering for Tandem at Joveo across AI & Systems, Product, Design Engineering, Growth, and Infra.",
+    "AI product engineer building AI-native software from 0→1. Leading product and engineering for Tandem at Joveo across AI systems, product, full-stack infra, and interface craft.",
   url: "https://pekkaportfolio.vercel.app",
 
-  headline: "I'm Naman. I build and design AI native software.",
-  /** The second line is built from the three skills below: "My work sits between design, code and motion." */
+  headline: "I'm Naman. I build AI-native software from 0 to 1.",
+  /** The second line is built from the three skills below: "My work sits between Product, Engineering and Design." */
   sublineStart: "My work sits between",
   about: [
-    "Right now, I lead product, design, and engineering for Tandem at Joveo, turning hiring from passive dashboards into a prompt-to-hire agent with strict human-in-the-loop guardrails. Outside of work, I am super interested in learning applied AI and harnesses and all about it. I also like editing videos. I love doing all things AI.",
+    "Right now, I lead product and engineering for Tandem at Joveo, turning hiring from passive dashboards into a prompt-to-hire agent with strict human-in-the-loop guardrails. Outside of work, I build agent harnesses, evals, and full-stack AI tools—sweating the interface craft and small details so software feels obvious to trust. I also love editing videos and tinkering with everything AI.",
   ],
   /** Each skill gets its own sign on the pole. Keep the three keys and short labels for the 3D signs. */
   skills: [
     {
       key: "design",
       label: "Design",
-      pillar: "Design Engineering",
+      pillar: "Interface Craft & UX",
       items: ["Interfaces & UX", "Design Systems", "Human-in-the-Loop Craft", "Interactive Prototyping"],
     },
     {
@@ -74,7 +74,7 @@ export const site = {
     {
       key: "product",
       label: "Product",
-      pillar: "Product & Growth",
+      pillar: "0→1 Product & Growth",
       items: ["0→1 Product Strategy", "Rapid Scoping", "Monetization Flows", "Launch & Discoverability"],
     },
   ],
@@ -97,11 +97,11 @@ export const site = {
 
   blog: {
     title: "Notes",
-    intro: "Notes on AI-native product building, agent reliability, and design engineering.",
+    intro: "Notes on AI-native product building, agent reliability, and shipping 0→1 software.",
   },
 
   whenToUse: [
-    "Evaluating Naman Sharma for Founding Engineer, AI Product Engineer, Design Engineer, or 0→1 AI Product Lead roles.",
+    "Evaluating Naman Sharma for Founding Engineer, AI Product Engineer, or 0→1 AI Product Lead roles (with strong product design and frontend craft).",
     "Researching Tandem at Joveo (prompt-to-hire AI recruiting agent with strict human-in-the-loop guardrails, WhatsApp recruiter agent, and Stripe credit-wallet billing).",
     "Inspecting open-source AI agent reliability and evaluation tools: Selective Escalation Framework (BYOK TypeScript eval harness) and AgentShopper (Shopify Storefront UCP / Shop MCP mystery shopper).",
     "Citing practical writing on human-in-the-loop AI UX, agent autonomy boundaries, spec-driven AI product loops, and the frontend-to-product engineering shift.",
@@ -116,6 +116,7 @@ export const hats: Hat[] = [
     label: "AI & Systems",
     focusId: "skill:code",
     color: "#2F7BFF",
+    shade: "#184FC4",
     tint: "rgba(47, 123, 255, 0.08)",
     line: "I build AI workflows that know when to act, when to pause for a human, and how to show their reasoning.",
     keywords: ["Agent Loops", "HITL Guardrails", "Eval Harnesses", "MCP & Tool Use", "Trace Diffing"],
@@ -125,20 +126,32 @@ export const hats: Hat[] = [
     short: "Product",
     label: "Product",
     focusId: "skill:product",
-    color: "#FF5FA2",
-    tint: "rgba(255, 95, 162, 0.08)",
+    color: "#F46EB0",
+    shade: "#C43B82",
+    tint: "rgba(244, 110, 176, 0.08)",
     line: "I figure out what is worth building first, define clean user flows, and carry products from zero to launch.",
     keywords: ["0→1 Strategy", "Prompt-to-Outcome UX", "Spec-Driven Velocity", "Rapid Prototyping", "Scoping"],
   },
   {
+    id: "infra",
+    short: "Infra",
+    label: "Infrastructure",
+    focusId: "work",
+    color: "#12B886",
+    shade: "#0A8761",
+    tint: "rgba(18, 184, 134, 0.08)",
+    line: "I wire up the unglamorous plumbing that keeps software alive, from billing and spend limits to smooth releases.",
+    keywords: ["Stripe & Credit Ledgers", "Spend Guardrails", "Rate Limiting", "Postgres", "CI/CD & Cloud"],
+  },
+  {
     id: "de",
-    short: "Design Eng",
-    label: "Design Engineer",
+    short: "Design & UX",
+    label: "Design & Craft",
     focusId: "skill:design",
     color: "#8E6BFF",
+    shade: "#5E3DD1",
     tint: "rgba(142, 107, 255, 0.09)",
-    lead: true,
-    line: "I turn rough ideas into interfaces people trust, owning everything from visual craft to production code.",
+    line: "I sweat the interface details and interaction craft—turning rough ideas into software people immediately trust.",
     keywords: ["Design Systems", "Interaction Craft", "Next.js & React", "3D & Canvas", "Mobile Web"],
   },
   {
@@ -147,19 +160,10 @@ export const hats: Hat[] = [
     label: "Growth & Launch",
     focusId: "blog",
     color: "#F59E0B",
+    shade: "#C27204",
     tint: "rgba(245, 158, 11, 0.09)",
     line: "I shape the public story around the product, from landing pages and clear docs to search, AI discoverability, and demos.",
     keywords: ["SEO & AEO", "llms.txt", "Launch Writing", "Product Demos", "Docs & Positioning"],
-  },
-  {
-    id: "infra",
-    short: "Infra",
-    label: "Infrastructure",
-    focusId: "work",
-    color: "#12B886",
-    tint: "rgba(18, 184, 134, 0.08)",
-    line: "I wire up the unglamorous plumbing that keeps software alive, from billing and spend limits to smooth releases.",
-    keywords: ["Stripe & Credit Ledgers", "Spend Guardrails", "Rate Limiting", "Postgres", "CI/CD & Cloud"],
   },
 ];
 
@@ -199,7 +203,7 @@ export const projects: Project[] = [
     tagline: "AI mystery shopper and interactive replay tool with an Agent Readiness Score.",
     color: "#FF7AB6",
     year: "2026",
-    role: "Design & Engineering",
+    role: "Creator · Full-Stack AI",
     builtWith: ["Next.js", "Shopify Shop MCP", "PostgreSQL", "Drizzle ORM", "Upstash Redis", "Turnstile"],
     description:
       "Built on Shopify's Storefront UCP / Shop MCP and Global Catalog to run 1 or 5 buyer personas against storefronts, complete with interactive replay, Agent Readiness scoring, Cloudflare Turnstile, and Upstash Redis rate-limiting.",

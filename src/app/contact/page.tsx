@@ -4,7 +4,7 @@ import BlogShell from "@/components/BlogShell";
 import { site } from "@/content/site";
 
 const description =
-  "Contact Naman Sharma via email, LinkedIn, or X. Based in Bengaluru, India (IST). Open to discussing AI-native products, Design Engineering, and collaborations.";
+  "Contact Naman Sharma via email, LinkedIn, or X. Based in Bengaluru, India (IST). Open to discussing AI Product Engineering, Founding Engineer roles, and 0→1 AI builds.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -66,7 +66,7 @@ export default function ContactPage() {
 
           <h2>Good Reasons to Reach Out</h2>
           <ul>
-            <li>AI-native product leadership, Design Engineering, or 0→1 AI Product Engineering opportunities.</li>
+            <li>Founding Engineer, AI Product Engineer, or 0→1 AI product leadership opportunities with ambitious teams globally.</li>
             <li>Human-in-the-loop agent UX, agent reliability, evaluation harnesses, or MCP integrations.</li>
             <li>Questions or demos about Tandem, Selective Escalation Framework, or AgentShopper.</li>
             <li>Writing, talks, or conversations on frontend-to-product engineering and applied AI.</li>
